@@ -40,7 +40,7 @@
 
 <main id="main">
   <div class="hero" id="top">
-    <div class="cover" role="img" aria-label="The Sidequest.scene sign glowing on a concrete wall, with a crowd of people talking under pink and violet light"></div>
+    <div class="cover" role="img" aria-label="The Sidequest.scene sign glowing on a concrete wall, with a crowd of people talking under pink and violet light"><video class="cover-video" id="cover-video" muted playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback></video></div>
     <div class="hero-body">
       <div>
         <h1>Where strangers become good company</h1>
@@ -180,6 +180,24 @@
     if(e[0].isIntersecting){sign.classList.add('on');io.disconnect();}
   },{threshold:.6});
   io.observe(sign);
+})();
+</script>
+<script>
+(function(){
+  var v=document.getElementById('cover-video');
+  if(!v||!v.play)return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var LOOP=3.3;
+  function go(){var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  v.muted=true;
+  v.addEventListener('playing',function(){v.classList.add('on');});
+  v.addEventListener('error',function(){v.classList.remove('on');});
+  v.addEventListener('ended',function(){v.currentTime=LOOP;go();});
+  v.src='banner-flicker.mp4';
+  go();
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(e){if(e[0].isIntersecting){go();}else{v.pause();}},{threshold:0}).observe(v.parentNode);
+  }
 })();
 </script>
 <dialog class="lightbox" id="lightbox" aria-label="Poster at full size">

@@ -186,3 +186,9 @@ html.lb-open{overflow:hidden}
 .lb-frame{flex:none;margin:auto;width:min(calc(var(--w,1000) * 1px),max(100%,640px))}
 @media (prefers-reduced-motion:no-preference){.lightbox[open]{animation:lbin .18s ease-out}}
 @keyframes lbin{from{opacity:0}to{opacity:1}}
+
+/* animated banner: same crop as the static picture underneath, which stays as the fallback */
+.cover .cover-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:22% 30%;opacity:0;pointer-events:none}
+.cover .cover-video.on{opacity:1}
+@media (max-width:600px){.cover .cover-video{object-position:24% 0}}
+@media (prefers-reduced-motion:reduce){.cover .cover-video{display:none}}

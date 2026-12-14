@@ -177,21 +177,32 @@ footer a:hover{text-shadow:0 0 14px rgba(255,63,169,.8)}
 .js .final .neon.on{animation:ignite 1.5s steps(1,end) forwards;opacity:1}
 @media (prefers-reduced-motion:reduce){.js .final .neon,.js .final .neon.on{animation:none;opacity:1}}
 
-/* flyers in the Next quest section */
-section.next .wrap{display:grid;grid-template-columns:1fr;gap:40px}
-section.next .wrap.facts-row{margin-top:clamp(40px,6vw,72px)}
+/* flyers in the Next quest section: text above, poster at full column width */
+section.next .wrap{display:grid;grid-template-columns:1fr;gap:clamp(28px,4vw,44px)}
+section.next .wrap.facts-row{margin-top:clamp(48px,6vw,80px)}
 section.next .facts-row .facts{margin-top:0}
+section.next .flyer-text p{max-width:none}
+section.next .flyer-text h2{margin-bottom:20px}
+section.next .flyer-text .actions{margin-top:28px}
 .flyer{margin:0;border-radius:24px;overflow:hidden;box-shadow:0 0 0 1.5px rgba(255,63,169,.5),0 0 36px rgba(255,63,169,.35),0 0 110px rgba(138,60,255,.4)}
 .flyer img{display:block;width:100%;height:auto}
+.flyer-open{display:block;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.flyer-open:focus-visible{outline:3px solid #fff;outline-offset:-8px;box-shadow:none;border-radius:24px}
 section.next .wrap.rain{margin-top:clamp(56px,8vw,104px)}
 .rain h3{font-size:clamp(26px,3vw,36px);line-height:1.1;font-weight:750;letter-spacing:-.02em;margin-bottom:14px}
-.rain p{max-width:30em}
 @media (min-width:960px){
-  section.next .wrap:not(.rain):not(.facts-row){grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,6vw,88px);align-items:start}
-  section.next .wrap.rain{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,6vw,88px);align-items:center}
   section.next .facts-row .facts{grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 32px;padding:30px 0 0}
   section.next .facts-row .facts::before{left:0;right:0;top:0;bottom:auto;width:auto;height:2px;background:linear-gradient(to right,var(--pink),var(--ultra))}
 }
+/* full size viewer: same glowing frame as the posters on the page */
+html.lb-open{overflow:hidden}
+.lightbox{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:clamp(14px,3vw,36px);background:transparent;color:var(--mist);overflow:auto;overscroll-behavior:contain}
+.lightbox[open]{display:flex;flex-direction:column}
+.lightbox::backdrop{background:rgba(10,4,18,.93);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.lb-close{flex:none;align-self:flex-end;position:sticky;top:2px;right:2px;z-index:2;min-height:44px;padding:0 22px;font-size:16px;margin-bottom:14px;background:rgba(14,7,22,.85)}
+.lb-frame{flex:none;margin:auto;width:min(calc(var(--w,1000) * 1px),max(100%,640px))}
+@media (prefers-reduced-motion:no-preference){.lightbox[open]{animation:lbin .18s ease-out}}
+@keyframes lbin{from{opacity:0}to{opacity:1}}
 </style>
 </head>
 <body>
@@ -254,20 +265,19 @@ section.next .wrap.rain{margin-top:clamp(56px,8vw,104px)}
 
   <section class="next" id="next">
     <div class="wrap">
-      <div class="next-main">
-        <div>
-          <h2>Next quest: Meet the Globe by Midnight</h2>
-          <p>NYE Quest 02 takes SideQuest to the free Nicky Romero show on Stadhuisplein, as a group of curious people from all over the world. The night starts at 8 PM and ends at 2 AM.</p>
-          <p>You apply, we confirm your spot, and you arrive knowing you will not be standing there alone.</p>
-          <div class="actions">
-            <a class="btn primary" href="https://forms.gle/ANBRG1wnquebr9d17" rel="noopener">Apply for a spot</a>
-            <a class="btn ghost" href="https://www.facebook.com/events/2125556988074415" rel="noopener">See the Facebook event</a>
-          </div>
+      <div class="flyer-text">
+        <h2>Next quest: Meet the Globe by Midnight</h2>
+        <p>NYE Quest 02 takes SideQuest to the free Nicky Romero show on Stadhuisplein, as a group of curious people from all over the world. The night starts at 8 PM and ends at 2 AM.</p>
+        <p>You apply, we confirm your spot, and you arrive knowing you will not be standing there alone.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://forms.gle/ANBRG1wnquebr9d17" rel="noopener">Apply for a spot</a>
+          <a class="btn ghost" href="https://www.facebook.com/events/2125556988074415" rel="noopener">See the Facebook event</a>
         </div>
-
       </div>
       <figure class="flyer flyer-globe">
-        <img src="flyer-globe.jpg" width="960" height="827" loading="lazy" decoding="async" alt="Poster for Meet the Globe by Midnight, a New Year's Eve night with Nicky Romero: a glowing globe above the town hall and a crowd wrapped in national flags">
+        <a class="flyer-open" href="flyer-globe-large.jpg" data-w="1086" data-h="935" aria-label="Open the Meet the Globe by Midnight poster at full size">
+          <img src="flyer-globe-large.jpg" width="1086" height="935" loading="lazy" decoding="async" alt="Poster for Meet the Globe by Midnight, a New Year's Eve night with Nicky Romero: a glowing globe above the town hall and a crowd wrapped in national flags">
+        </a>
       </figure>
     </div>
     <div class="wrap facts-row">
@@ -280,13 +290,15 @@ section.next .wrap.rain{margin-top:clamp(56px,8vw,104px)}
       </dl>
     </div>
     <div class="wrap rain">
-      <figure class="flyer flyer-rain">
-        <img src="flyer-rain.jpg" width="960" height="647" loading="lazy" decoding="async" alt="Poster that reads Bad weather? We got you! We have a plan B too, showing a bright loft with a long bar and stools above a rainy city">
-      </figure>
-      <div>
+      <div class="flyer-text">
         <h3>If it rains, we move indoors</h3>
         <p>Plan B is a loft nearby. The photo here is the real location. Bring your own drink. Same people, same celebration, different location. Confirmed guests get the exact details.</p>
       </div>
+      <figure class="flyer flyer-rain">
+        <a class="flyer-open" href="flyer-rain-large.jpg" data-w="1199" data-h="808" aria-label="Open the plan B poster at full size">
+          <img src="flyer-rain-large.jpg" width="1199" height="808" loading="lazy" decoding="async" alt="Poster that reads Bad weather? We got you! We have a plan B too, showing a bright loft with a long bar and stools above a rainy city">
+        </a>
+      </figure>
     </div>
   </section>
 
@@ -349,6 +361,38 @@ section.next .wrap.rain{margin-top:clamp(56px,8vw,104px)}
     if(e[0].isIntersecting){sign.classList.add('on');io.disconnect();}
   },{threshold:.6});
   io.observe(sign);
+})();
+</script>
+<dialog class="lightbox" id="lightbox" aria-label="Poster at full size">
+  <button class="btn ghost lb-close" type="button">Close</button>
+  <figure class="flyer lb-frame"><img id="lb-img" alt="" width="1000" height="1000"></figure>
+</dialog>
+<script>
+(function(){
+  var dlg=document.getElementById('lightbox');
+  if(!dlg||typeof dlg.showModal!=='function')return;
+  var img=document.getElementById('lb-img'),frame=dlg.querySelector('.lb-frame'),opener=null;
+  var links=document.querySelectorAll('a.flyer-open');
+  for(var i=0;i<links.length;i++){(function(a){
+    a.addEventListener('click',function(e){
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;
+      e.preventDefault();
+      opener=a;
+      var w=a.getAttribute('data-w'),h=a.getAttribute('data-h'),thumb=a.querySelector('img');
+      frame.style.setProperty('--w',w);
+      img.width=+w;img.height=+h;
+      img.alt=thumb?thumb.alt:'';
+      img.src=a.getAttribute('href');
+      document.documentElement.classList.add('lb-open');
+      dlg.showModal();
+      dlg.scrollTop=0;dlg.scrollLeft=0;
+    });
+  })(links[i]);}
+  dlg.addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('close',function(){
+    document.documentElement.classList.remove('lb-open');
+    if(opener){opener.focus({preventScroll:true});}
+  });
 })();
 </script>
 </body>

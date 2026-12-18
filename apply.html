@@ -57,8 +57,9 @@
 
       <form id="apply" class="form" action="https://docs.google.com/forms/d/e/1FAIpQLScx0hHpWu6ubugSed38_81qAC69XpnUbSFDz3qFOb8rtyKvIw/formResponse" method="POST">
         <div class="field">
-          <label for="q1">Name&nbsp;<span class="req">*</span></label>
-          <input type="text" id="q1" name="entry.628590270" required maxlength="120" autocomplete="name">
+          <label for="q1">What is your first name and email?&nbsp;<span class="req">*</span></label>
+          <p class="hint" id="q1h">So we can reach you. We only use your email for this quest.</p>
+          <input type="text" id="q1" name="entry.628590270" required maxlength="200" autocomplete="off" aria-describedby="q1h" autocapitalize="off" spellcheck="false" placeholder="Sam, sam@example.com">
         </div>
         <div class="field">
           <label for="q2">What is your story? Tell us in two lines.&nbsp;<span class="req">*</span></label>

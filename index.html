@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FxCjyR0dOSKKA3DeDCDbwkTUPDMcUHxAUBSxKP3IeDI=' 'sha256-iQRyqy04rZmqMjy/V3wBaVdkAiQyA5p3Zql+D1gGXjU=' 'sha256-2pVKV1aj1BYyppLZq8gCC5tK1VgY8ZbqGGdgMqqiJEI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iGd6YIWv8esLHuuDw+JOJ/Z1M/Yafx6fSIfL1KV5TsA=' 'sha256-iQRyqy04rZmqMjy/V3wBaVdkAiQyA5p3Zql+D1gGXjU=' 'sha256-2pVKV1aj1BYyppLZq8gCC5tK1VgY8ZbqGGdgMqqiJEI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src data:; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sidequest.scene | A community for curious people in Eindhoven</title>
@@ -207,7 +207,7 @@
   var DPR=Math.min(2,window.devicePixelRatio||1),S=0,U,D,gb=document.createElement('canvas'),gx=gb.getContext('2d'),
       bb=document.createElement('canvas'),bx=bb.getContext('2d'),cb=document.createElement('canvas'),cx=cb.getContext('2d');
   var STRIKE=[0,0,1,0,0,.7,0,1,.2,1,1,0,1,1,1];
-  var GW=[[0,.1,'b'],[.15,.25,'b'],[.3,.35,'b'],[.4,.45,'b'],[.55,.6,'b'],[7.2,7.25,'u'],[7.3,7.35,'u'],[10.1,10.15,'l'],[10.2,10.25,'l']];
+  var GW=[[0,.08,'b'],[.12,.2,'b'],[.24,.28,'b'],[.32,.36,'b'],[.44,.48,'b'],[7.2,7.24,'u'],[7.28,7.32,'u'],[10.1,10.14,'l'],[10.18,10.22,'l']];
   function mk(w,h){var c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c;}
   function tint(src,w,h,fill){var c=mk(w,h),q=c.getContext('2d');q.drawImage(src,0,0,w,h);q.globalCompositeOperation='source-in';
     if(fill){q.fillStyle=fill;}else{var sa=.2588,ca=.9659,L=sa*w+ca*h,g=q.createLinearGradient(w/2-sa*L/2,h/2-ca*L/2,w/2+sa*L/2,h/2+ca*L/2);g.addColorStop(0,'#ff6ec4');g.addColorStop(.45,'#ff3fa9');g.addColorStop(1,'#b24dff');q.fillStyle=g;}
@@ -227,7 +227,7 @@
     if(uA||dA){scaled(q,sc);if(uA){q.globalAlpha=uA;q.drawImage(U.dim,X,Y);}if(dA){q.globalAlpha=dA;q.drawImage(D.dim,X,Y);}q.globalAlpha=1;q.setTransform(1,0,0,1,0,0);}
     q.shadowColor=mix(OUT0,OUT1,k);q.shadowBlur=26*DPR;q.drawImage(cb,0,0);q.shadowColor='rgba(0,0,0,0)';q.shadowBlur=0;
   }
-  function level(T){if(T<.75){var v=STRIKE[Math.floor(T/.05)];return v===undefined?1:v;}return .94+.06*Math.sin(T*37)*Math.sin(T*11);}
+  function level(T){if(T<.6){var v=STRIKE[Math.floor(T/.04)];return v===undefined?1:v;}return .94+.06*Math.sin(T*37)*Math.sin(T*11);}
   function glitch(T){for(var i=0;i<GW.length;i++){if(T>=GW[i][0]&&T<GW[i][1])return GW[i][2];}return null;}
   function frame(t){
     var T=t%12,k=(1-Math.cos(Math.PI*t/3))/2,sc=.98+.04*k,lv=level(T),g=glitch(T),uL=lv,dL=lv,uA=0,dA=0;

@@ -237,3 +237,20 @@ a.btn.primary[href="/apply"]{border:2px solid #f0d2ff;background:rgba(14,7,22,.5
 a.btn.primary[href="/apply"]:hover{border-color:#fff;background:rgba(14,7,22,.5);box-shadow:0 0 6px #d070ff,0 0 20px #b050ff,0 0 48px rgba(138,60,255,.85),inset 0 0 8px #c040ff,inset 0 0 20px rgba(138,60,255,.6);transform:translateY(-1px)}
 /* "Apply for a spot": pink neon letters (19 Dec 2026) */
 a.btn.primary[href="/apply"]{color:#ffd6ef;text-shadow:0 0 3px #ff8fd6,0 0 10px #ff3fa9,0 0 22px #ff3fa9,0 0 40px rgba(255,63,169,.7)}
+
+/* Bottom sign: concepts 1 and 3 combined (19 Dec 2026). Every 12 s it strikes on and hums, the top half blinks
+   at 7.2 s, and the glow breathes between pink and violet every 6 s. The logo keeps its gradient. */
+@keyframes strike12{
+  0%{opacity:.06}1.667%{opacity:1}2.5%{opacity:.06}4.167%{opacity:.7}5%{opacity:.06}5.833%{opacity:1}6.667%{opacity:.2}7.5%{opacity:1}9.167%{opacity:.06}10%,100%{opacity:1}
+}
+@keyframes breathe6{
+  from{transform:scale(.98);filter:drop-shadow(0 0 5px rgba(255,63,169,.85)) drop-shadow(0 0 28px rgba(255,63,169,.75))}
+  to{transform:scale(1.02);filter:drop-shadow(0 0 5px rgba(205,90,255,.85)) drop-shadow(0 0 28px rgba(138,60,255,.85))}
+}
+@keyframes hum{from{opacity:1}to{opacity:.93}}
+@keyframes tophalf12{
+  0%{clip-path:inset(0 0 0 0)}60%{clip-path:inset(50% 0 0 0)}60.667%{clip-path:inset(0 0 0 0)}61.667%{clip-path:inset(50% 0 0 0)}62.167%,100%{clip-path:inset(0 0 0 0)}
+}
+.js .final .neon.on{animation:strike12 12s steps(1,end) infinite,breathe6 3s ease-in-out infinite alternate;opacity:1}
+.js .final .neon.on i{animation:hum .13s linear infinite alternate,tophalf12 12s steps(1,end) infinite}
+@media (prefers-reduced-motion:reduce){.js .final .neon,.js .final .neon.on,.js .final .neon.on i{animation:none;opacity:1}}

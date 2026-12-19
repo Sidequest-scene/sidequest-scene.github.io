@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iGd6YIWv8esLHuuDw+JOJ/Z1M/Yafx6fSIfL1KV5TsA=' 'sha256-iQRyqy04rZmqMjy/V3wBaVdkAiQyA5p3Zql+D1gGXjU=' 'sha256-2pVKV1aj1BYyppLZq8gCC5tK1VgY8ZbqGGdgMqqiJEI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5C536SFeo8TqZjx0zQRwpSRSH1lYD6wBxYAq6IJ+0t0=' 'sha256-iQRyqy04rZmqMjy/V3wBaVdkAiQyA5p3Zql+D1gGXjU=' 'sha256-2pVKV1aj1BYyppLZq8gCC5tK1VgY8ZbqGGdgMqqiJEI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src data:; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sidequest.scene | A community for curious people in Eindhoven</title>
@@ -199,7 +199,7 @@
     new IntersectionObserver(function(e){visible=e[0].isIntersecting;kick();},{rootMargin:'100px'}).observe(sign);
   }
   /* Canvas sign: strike and hum, pink to violet breath, each diamond blinks, and every dark moment
-     gets a subtle interlaced comb with the tube going dark. Glow as the CSS sign: 5px pink and 26px halo.
+     gets a subtle interlaced comb with the tube going dark. Glow as the CSS sign (5px pink and 26px halo) plus 30% of the wide canvas glow.
      Without canvas or with reduced motion the CSS sign stays. */
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var cv=document.createElement('canvas'),x=cv.getContext&&cv.getContext('2d');
@@ -212,7 +212,16 @@
   function tint(src,w,h,fill){var c=mk(w,h),q=c.getContext('2d');q.drawImage(src,0,0,w,h);q.globalCompositeOperation='source-in';
     if(fill){q.fillStyle=fill;}else{var sa=.2588,ca=.9659,L=sa*w+ca*h,g=q.createLinearGradient(w/2-sa*L/2,h/2-ca*L/2,w/2+sa*L/2,h/2+ca*L/2);g.addColorStop(0,'#ff6ec4');g.addColorStop(.45,'#ff3fa9');g.addColorStop(1,'#b24dff');q.fillStyle=g;}
     q.fillRect(0,0,w,h);return c;}
-  function build(src){var lw=S*.4,lh=lw*480/345;return {lw:lw,lh:lh,grad:tint(src,lw,lh),dim:tint(src,lw,lh,'#5a2a5e')};}
+  function glow(src,color,blur){var p=Math.ceil(blur*2.2),c=mk(src.width+2*p,src.height+2*p),q=c.getContext('2d');
+    q.shadowColor=color;q.shadowBlur=blur;q.shadowOffsetX=c.width;q.drawImage(src,p-c.width,p);q.drawImage(src,p-c.width,p);return {c:c,p:p};}
+  function build(src){var lw=S*.4,lh=lw*480/345,violet=tint(src,lw,lh,'#b24dff'),pink=tint(src,lw,lh,'#ff3fa9');
+    return {lw:lw,lh:lh,grad:tint(src,lw,lh),dim:tint(src,lw,lh,'#5a2a5e'),core:tint(src,lw,lh,'#fff0fa'),
+      big:glow(violet,'rgba(150,60,255,.9)',S*.11),pinkBig:glow(pink,'rgba(255,63,169,.9)',S*.11),mid:glow(pink,'rgba(255,63,169,.95)',S*.035)};}
+  var WIDE=.3;
+  function wide(q,T,a,k,X,Y){if(a<=0)return;
+    q.globalAlpha=Math.min(1,WIDE*a*.9*(1-k));q.drawImage(T.pinkBig.c,X-T.pinkBig.p,Y-T.pinkBig.p);
+    q.globalAlpha=Math.min(1,WIDE*a*.9*k);q.drawImage(T.big.c,X-T.big.p,Y-T.big.p);
+    q.globalAlpha=Math.min(1,WIDE*a*.75);q.drawImage(T.mid.c,X-T.mid.p,Y-T.mid.p);}
   function mix(a,b,k){return 'rgba('+Math.round(a[0]+(b[0]-a[0])*k)+','+Math.round(a[1]+(b[1]-a[1])*k)+','+Math.round(a[2]+(b[2]-a[2])*k)+','+(a[3]+(b[3]-a[3])*k).toFixed(3)+')';}
   var IN0=[255,63,169,.85],IN1=[205,90,255,.85],OUT0=[255,63,169,.65],OUT1=[160,70,255,.65];
   function scaled(q,sc){q.setTransform(1,0,0,1,0,0);q.translate(S/2,S/2);q.scale(sc,sc);q.translate(-S/2,-S/2);}
@@ -225,7 +234,11 @@
     cx.clearRect(0,0,S,S);cx.shadowColor=mix(IN0,IN1,k);cx.shadowBlur=5*DPR;cx.drawImage(bb,0,0);
     q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,S,S);
     if(uA||dA){scaled(q,sc);if(uA){q.globalAlpha=uA;q.drawImage(U.dim,X,Y);}if(dA){q.globalAlpha=dA;q.drawImage(D.dim,X,Y);}q.globalAlpha=1;q.setTransform(1,0,0,1,0,0);}
+    if(uL>0||dL>0){scaled(q,sc);q.globalCompositeOperation='lighter';wide(q,U,uL,k,X,Y);wide(q,D,dL,k,X,Y);
+      q.globalCompositeOperation='source-over';q.globalAlpha=1;q.setTransform(1,0,0,1,0,0);}
     q.shadowColor=mix(OUT0,OUT1,k);q.shadowBlur=26*DPR;q.drawImage(cb,0,0);q.shadowColor='rgba(0,0,0,0)';q.shadowBlur=0;
+    if(uL>0||dL>0){scaled(q,sc);if(uL>0){q.globalAlpha=Math.min(1,WIDE*.28*uL);q.drawImage(U.core,X,Y);}
+      if(dL>0){q.globalAlpha=Math.min(1,WIDE*.28*dL);q.drawImage(D.core,X,Y);}q.globalAlpha=1;q.setTransform(1,0,0,1,0,0);}
   }
   function level(T){if(T<.6){var v=STRIKE[Math.floor(T/.04)];return v===undefined?1:v;}return .94+.06*Math.sin(T*37)*Math.sin(T*11);}
   function glitch(T){for(var i=0;i<GW.length;i++){if(T>=GW[i][0]&&T<GW[i][1])return GW[i][2];}return null;}

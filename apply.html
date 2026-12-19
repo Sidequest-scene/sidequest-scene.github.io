@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-govoM51ypEqYniCzPn0v8q3vTNGx4kqGm8fT2OKciIQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src https://docs.google.com; form-action https://docs.google.com; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mkFgOgg6fOfKJIJPKLpgCObh1CLz7ouQvJlMqBuTxWc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src https://docs.google.com; form-action https://docs.google.com; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apply for NYE Quest 02 | Sidequest.scene</title>
@@ -41,6 +41,8 @@
 .done p{margin-top:12px}
 .done:focus{outline:none}
 .fallback{margin-top:28px;font-size:15px;color:var(--dusk)}
+/* a question left empty after pressing Send glows like a picked photo choice (19 Dec 2026) */
+.form.tried .field input:invalid,.form.tried .field textarea:invalid,.form.tried .field input:invalid:focus,.form.tried .field textarea:invalid:focus{border:2px solid #f0d2ff;padding:13.5px 17.5px;box-shadow:0 0 4px #c040ff,0 0 14px #a24cff,0 0 34px rgba(138,60,255,.7),inset 0 0 6px #c040ff,inset 0 0 16px rgba(138,60,255,.5)}
 </style>
 </head>
 <body>
@@ -123,6 +125,7 @@
   var f=document.getElementById('apply');
   if(!f||!window.fetch||!window.URLSearchParams)return;
   var done=document.getElementById('done'),err=document.getElementById('err'),btn=f.querySelector('button[type=submit]');
+  f.addEventListener('invalid',function(){f.classList.add('tried');},true);
   f.addEventListener('submit',function(e){
     e.preventDefault();
     if(!f.reportValidity())return;

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cQcPUHh+1fWZKcPKYHTGSf5axL8O5UU1BIjmKmyrZMs=' 'sha256-iQRyqy04rZmqMjy/V3wBaVdkAiQyA5p3Zql+D1gGXjU=' 'sha256-2pVKV1aj1BYyppLZq8gCC5tK1VgY8ZbqGGdgMqqiJEI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NYZ4WhKeRiuf22MO36BGYbU/f6bKHjmH5/qd7vDvh7U=' 'sha256-iQRyqy04rZmqMjy/V3wBaVdkAiQyA5p3Zql+D1gGXjU=' 'sha256-2pVKV1aj1BYyppLZq8gCC5tK1VgY8ZbqGGdgMqqiJEI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src data:; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sidequest.scene | A community for curious people in Eindhoven</title>
@@ -24,7 +24,7 @@
 [{"@context":"https://schema.org","@type":"Organization","name":"Sidequest.scene","url":"https://sidequestscene.com/","sameAs":["https://www.instagram.com/sidequest.scene"]},
 {"@context":"https://schema.org","@type":"Event","name":"NYE Quest 02: Meet the Globe by Midnight","startDate":"2026-12-31T20:00:00+01:00","endDate":"2027-01-01T02:00:00+01:00","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Stadhuisplein","address":{"@type":"PostalAddress","addressLocality":"Eindhoven","addressCountry":"NL"}},"organizer":{"@type":"Organization","name":"Sidequest.scene","url":"https://sidequestscene.com/"},"eventStatus":"https://schema.org/EventScheduled","description":"NYE Quest 02 takes SideQuest to the free Nicky Romero show on Stadhuisplein, as a group of curious people from all over the world. The night starts at 8 PM and ends at 2 AM. Free, 30 spots, by application. 18 and older.","image":["https://sidequestscene.com/preview.jpg"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","url":"https://sidequestscene.com/apply"}}]
 </script>
-<link rel="stylesheet" href="site.css?v=20261219e">
+<link rel="stylesheet" href="site.css?v=20261219g">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -190,11 +190,70 @@
   var sign=document.getElementById('sign');
   if(!sign)return;
   document.documentElement.classList.add('js');
-  if(!('IntersectionObserver' in window)){sign.classList.add('on');return;}
-  var io=new IntersectionObserver(function(e){
-    if(e[0].isIntersecting){sign.classList.add('on');io.disconnect();}
-  },{threshold:.6});
-  io.observe(sign);
+  var t0=null,running=false,visible=true,ready=false;
+  function start(){sign.classList.add('on');if(t0===null)t0=performance.now();kick();}
+  if(!('IntersectionObserver' in window)){start();}
+  else{
+    var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){start();io.disconnect();}},{threshold:.6});
+    io.observe(sign);
+    new IntersectionObserver(function(e){visible=e[0].isIntersecting;kick();},{rootMargin:'100px'}).observe(sign);
+  }
+  /* Canvas sign: strike and hum, pink to violet breath, each diamond blinks, and every dark moment
+     gets a subtle interlaced comb with the tube going dark. Without canvas or with reduced motion the CSS sign stays. */
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cv=document.createElement('canvas'),x=cv.getContext&&cv.getContext('2d');
+  if(reduce||!x)return;
+  var DPR=Math.min(2,window.devicePixelRatio||1),S=0,U,D,gb=document.createElement('canvas'),gx=gb.getContext('2d');
+  var STRIKE=[0,0,1,0,0,.7,0,1,.2,1,1,0,1,1,1];
+  var GW=[[0,.2,'b'],[.3,.5,'b'],[.6,.7,'b'],[.8,.9,'b'],[1.1,1.2,'b'],[7.2,7.3,'u'],[7.4,7.5,'u'],[10.1,10.2,'l'],[10.3,10.4,'l']];
+  function mk(w,h){var c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c;}
+  function tint(src,w,h,fill){var c=mk(w,h),q=c.getContext('2d');q.drawImage(src,0,0,w,h);q.globalCompositeOperation='source-in';
+    if(fill){q.fillStyle=fill;}else{var g=q.createLinearGradient(w*.2,0,w*.8,h);g.addColorStop(0,'#ff6ec4');g.addColorStop(.45,'#ff3fa9');g.addColorStop(1,'#b24dff');q.fillStyle=g;}
+    q.fillRect(0,0,w,h);return c;}
+  function glow(src,color,blur){var p=Math.ceil(blur*2.2),c=mk(src.width+2*p,src.height+2*p),q=c.getContext('2d');
+    q.shadowColor=color;q.shadowBlur=blur;q.shadowOffsetX=c.width;q.drawImage(src,p-c.width,p);q.drawImage(src,p-c.width,p);return {c:c,p:p};}
+  function build(src){var lw=S*.4,lh=lw*480/345,violet=tint(src,lw,lh,'#b24dff'),pink=tint(src,lw,lh,'#ff3fa9');
+    return {lw:lw,lh:lh,grad:tint(src,lw,lh),core:tint(src,lw,lh,'#fff0fa'),dim:tint(src,lw,lh,'#5a2a5e'),
+      big:glow(violet,'rgba(150,60,255,.9)',S*.11),pinkBig:glow(pink,'rgba(255,63,169,.9)',S*.11),mid:glow(pink,'rgba(255,63,169,.95)',S*.035)};}
+  function tube(q,T,a,k,dimA){var X=S/2-T.lw/2,Y=S/2-T.lh/2;q.save();q.globalAlpha=dimA||.16;q.drawImage(T.dim,X,Y);
+    if(a>0){q.globalCompositeOperation='lighter';
+      q.globalAlpha=Math.min(1,a*.9*(1-k));q.drawImage(T.pinkBig.c,X-T.pinkBig.p,Y-T.pinkBig.p);
+      q.globalAlpha=Math.min(1,a*.9*k);q.drawImage(T.big.c,X-T.big.p,Y-T.big.p);
+      q.globalAlpha=Math.min(1,a*.75);q.drawImage(T.mid.c,X-T.mid.p,Y-T.mid.p);
+      q.globalCompositeOperation='source-over';q.globalAlpha=Math.min(1,a);q.drawImage(T.grad,X,Y);
+      q.globalAlpha=Math.min(1,a*.28);q.drawImage(T.core,X,Y);}
+    q.restore();}
+  function level(T){if(T<1.5){var v=STRIKE[Math.floor(T/.1)];return v===undefined?1:v;}return .94+.06*Math.sin(T*37)*Math.sin(T*11);}
+  function glitch(T){for(var i=0;i<GW.length;i++){if(T>=GW[i][0]&&T<GW[i][1])return GW[i][2];}return null;}
+  function frame(t){
+    var T=t%12,k=(1-Math.cos(Math.PI*t/3))/2,sc=.98+.04*k,lv=level(T),g=glitch(T),uL=lv,dL=lv,uA=0,dA=0;
+    if(g==='b'){uL=dL=0;uA=dA=.24;}else if(g==='u'){uL=0;uA=.24;dL*=.7;}else if(g==='l'){dL=0;dA=.24;uL*=.7;}
+    var q=g?gx:x;
+    x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,S,S);
+    q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,S,S);
+    q.translate(S/2,S/2);q.scale(sc,sc);q.translate(-S/2,-S/2);
+    tube(q,U,uL,k,uA);tube(q,D,dL,k,dA);q.setTransform(1,0,0,1,0,0);
+    if(!g)return;
+    var h=DPR,A=S*.008;
+    for(var y=0,i=0;y<S;y+=h,i++){x.drawImage(gb,0,y,S,h,(i%2?A:-A),y,S,h);}
+    x.globalCompositeOperation='source-atop';x.fillStyle='rgba(0,0,0,.12)';
+    for(y=0;y<S;y+=2*DPR){x.fillRect(0,y,S,DPR);}
+    x.globalCompositeOperation='source-over';
+  }
+  function idle(){x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,S,S);tube(x,U,0,0,.16);tube(x,D,0,0,.16);}
+  function size(){var w=sign.offsetWidth;if(!w)return false;var s=Math.round(w/.4*DPR);if(s===S)return false;
+    S=s;cv.width=cv.height=gb.width=gb.height=S;cv.style.width=cv.style.height=(S/DPR)+'px';U=build(top);D=build(bot);return true;}
+  function loop(now){if(!visible){running=false;return;}frame((now-t0)/1000);requestAnimationFrame(loop);}
+  function kick(){if(ready&&t0!==null&&visible&&!running){running=true;requestAnimationFrame(loop);}}
+  var top=new Image(),bot=new Image(),n=0;
+  top.onload=bot.onload=function(){
+    if(++n<2)return;
+    try{size();}catch(err){return;}
+    cv.setAttribute('aria-hidden','true');sign.appendChild(cv);sign.classList.add('fx');ready=true;
+    if(t0===null)idle();kick();
+    window.addEventListener('resize',function(){if(size()&&t0===null)idle();});
+  };
+  top.src='/sign-top.png';bot.src='/sign-bottom.png';
 })();
 </script>
 <script>

@@ -229,6 +229,6 @@ html.lb-open{overflow:hidden}
 .past-grid figcaption{margin-top:14px;font-size:16px;color:var(--dusk)}
 @media (max-width:600px){.past-grid{grid-template-columns:1fr}}
 
-/* Neon tube ghost buttons on the home page (19 Dec 2026) */
-a.btn.ghost[href="#next"],a.btn.ghost[href="/apply"]{border:2px solid #f0d2ff;background:rgba(14,7,22,.5);color:#fff;text-shadow:0 0 8px rgba(220,120,255,.8);box-shadow:0 0 4px #c040ff,0 0 14px #a24cff,0 0 34px rgba(138,60,255,.7),inset 0 0 6px #c040ff,inset 0 0 16px rgba(138,60,255,.5)}
-a.btn.ghost[href="#next"]:hover,a.btn.ghost[href="/apply"]:hover{border-color:#fff;background:rgba(14,7,22,.5);box-shadow:0 0 6px #d070ff,0 0 20px #b050ff,0 0 48px rgba(138,60,255,.85),inset 0 0 8px #c040ff,inset 0 0 20px rgba(138,60,255,.6);transform:translateY(-1px)}
+/* Neon tube ghost buttons, all pages except the lightbox Close (19 Dec 2026) */
+.btn.ghost:not(.lb-close){border:2px solid #f0d2ff;background:rgba(14,7,22,.5);color:#fff;text-shadow:0 0 8px rgba(220,120,255,.8);box-shadow:0 0 4px #c040ff,0 0 14px #a24cff,0 0 34px rgba(138,60,255,.7),inset 0 0 6px #c040ff,inset 0 0 16px rgba(138,60,255,.5)}
+.btn.ghost:not(.lb-close):hover{border-color:#fff;background:rgba(14,7,22,.5);box-shadow:0 0 6px #d070ff,0 0 20px #b050ff,0 0 48px rgba(138,60,255,.85),inset 0 0 8px #c040ff,inset 0 0 20px rgba(138,60,255,.6);transform:translateY(-1px)}
